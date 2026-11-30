@@ -1,0 +1,1 @@
+{"ts":"2026-11-30T11:18:57.241Z","event":"ownership_refused","origin":"https://bare-shop.test","method":null,"tried":{"file":"HTTP 404","dns":"no matching TXT record","shopify":"credential controls dev-store.test, not bare-shop.test"}}

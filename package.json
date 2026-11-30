@@ -1,0 +1,29 @@
+{
+  "name": "agentware",
+  "version": "0.1.0",
+  "description": "Agent Commerce Score for any shop, and a shop that sells to agents by itself.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "agentware": "src/cli.ts"
+  },
+  "scripts": {
+    "demo": "tsx src/cli.ts demo",
+    "score": "tsx src/cli.ts score",
+    "serve": "tsx src/cli.ts serve",
+    "shop": "tsx src/cli.ts shop",
+    "seed": "tsx src/cli.ts seed",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "agent-id": "tsx src/cli.ts agent-id"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

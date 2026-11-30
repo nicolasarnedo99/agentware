@@ -1,0 +1,7 @@
+{
+  "/robots.txt": {"file": "robots.txt", "headers": {"content-type": "text/plain"}},
+  "/products.json": {"file": "products.json", "headers": {"content-type": "application/json"}},
+  "/sitemap.xml": {"file": "sitemap.xml", "headers": {"content-type": "application/xml"}},
+  "/products/logo-hoodie": {"file": "product.html", "headers": {"content-type": "text/html"}},
+  "/llms.txt": {"body": "<!doctype html><html><body>Page not found</body></html>", "headers": {"content-type": "text/html"}}
+}

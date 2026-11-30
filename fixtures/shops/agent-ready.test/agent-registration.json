@@ -1,0 +1,28 @@
+{
+ "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+ "name": "Agent Ready Shop",
+ "description": "Organic tees, sold to people and agents.",
+ "services": [
+  {
+   "name": "MCP",
+   "endpoint": "https://agent-ready.test/mcp"
+  },
+  {
+   "name": "A2A",
+   "endpoint": "https://agent-ready.test/.well-known/agent-card.json"
+  },
+  {
+   "name": "web",
+   "endpoint": "https://agent-ready.test/"
+  }
+ ],
+ "x402Support": true,
+ "active": true,
+ "registrations": [
+  {
+   "agentId": 7,
+   "agentRegistry": "eip155:5042002:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+  }
+ ],
+ "supportedTrust": []
+}

@@ -1,0 +1,7 @@
+# Agent Ready Shop
+
+> Organic tees, sold to people and agents. Pay with USDC over x402 on Arc testnet.
+
+## Catalog
+- [All products (JSON)](https://agent-ready.test/products.json)
+- [Plain Tee](https://agent-ready.test/products/plain-tee)

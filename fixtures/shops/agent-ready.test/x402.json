@@ -1,0 +1,1 @@
+{"x402Version":2,"kind":"resource-server","name":"Agent Ready Shop","resources":[{"url":"https://agent-ready.test/x402/products/plain-tee/buy","method":"GET","description":"Buy one Plain Tee"},{"url":"https://agent-ready.test/x402/orders","method":"POST"}]}

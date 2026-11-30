@@ -1,0 +1,5 @@
+{
+  "/robots.txt": {"body": "User-agent: *\nDisallow:\n", "headers": {"content-type": "text/plain"}},
+  "/sitemap.xml": {"body": "<urlset><url><loc>https://walled-shop.test/products/boot</loc></url></urlset>", "headers": {"content-type": "application/xml"}},
+  "/products/boot": {"status": 403, "body": "<!doctype html><title>Just a moment...</title>", "headers": {"content-type": "text/html", "cf-mitigated": "challenge"}}
+}

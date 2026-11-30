@@ -1,0 +1,8 @@
+{
+ "/api/directory/search": {
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body": "{\"object\": \"list\", \"data\": [], \"has_more\": false, \"total_count\": 0}"
+ }
+}

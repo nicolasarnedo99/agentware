@@ -1,0 +1,6 @@
+# Dev Store
+
+> Agents: this store supports the Universal Commerce Protocol. Discover it at `/.well-known/ucp`.
+
+- Browse the catalog at `/collections/all` or `/products.json`.
+- Read product pages at `/products/{handle}`.

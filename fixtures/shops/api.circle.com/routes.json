@@ -1,0 +1,8 @@
+{
+ "/v2/x402/discovery/resources": {
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body": "{\"x402Version\": 2, \"items\": [{\"resource\": \"https://agent-ready.test/x402/products/plain-tee/buy\", \"type\": \"http\", \"accepts\": [{\"scheme\": \"exact\", \"network\": \"eip155:5042002\"}], \"metadata\": {\"provider\": {\"name\": \"Agent Ready Shop\"}}}], \"pagination\": {\"limit\": 50, \"offset\": 0, \"total\": 1}}"
+ }
+}

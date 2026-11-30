@@ -1,0 +1,71 @@
+{
+ "products": [
+  {
+   "id": 101,
+   "title": "Canvas Tote",
+   "handle": "canvas-tote",
+   "body_html": "<p>Heavy cotton canvas tote with an inside pocket.</p>",
+   "variants": [
+    {
+     "id": 1011,
+     "title": "Default",
+     "price": "18.00",
+     "available": true,
+     "sku": "TOTE-1"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "title": "Boxy Tee",
+   "handle": "boxy-tee",
+   "body_html": "<p>240 gsm organic cotton tee, boxy fit.</p>",
+   "variants": [
+    {
+     "id": 1021,
+     "title": "M",
+     "price": "32.00",
+     "available": true,
+     "sku": "TEE-M"
+    },
+    {
+     "id": 1022,
+     "title": "L",
+     "price": "32.00",
+     "available": true,
+     "sku": "TEE-L"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "title": "Wool Beanie",
+   "handle": "wool-beanie",
+   "body_html": "<p>Merino wool beanie, one size.</p>",
+   "variants": [
+    {
+     "id": 1031,
+     "title": "Default",
+     "price": "24.00",
+     "available": false,
+     "sku": "BEANIE-1"
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "title": "Enamel Mug",
+   "handle": "enamel-mug",
+   "body_html": "<p>350 ml enamel mug, dishwasher safe.</p>",
+   "variants": [
+    {
+     "id": 1041,
+     "title": "Default",
+     "price": "14.50",
+     "available": true,
+     "sku": "MUG-1"
+    }
+   ]
+  }
+ ]
+}

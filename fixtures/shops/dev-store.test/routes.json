@@ -1,0 +1,50 @@
+{
+ "/robots.txt": {
+  "file": "robots.txt",
+  "headers": {
+   "content-type": "text/plain"
+  }
+ },
+ "/llms.txt": {
+  "file": "llms.txt",
+  "headers": {
+   "content-type": "text/plain"
+  }
+ },
+ "/products.json": {
+  "file": "products.json",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "/meta.json": {
+  "file": "meta.json",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "/sitemap.xml": {
+  "file": "sitemap.xml",
+  "headers": {
+   "content-type": "application/xml"
+  }
+ },
+ "/products/canvas-tote": {
+  "file": "product.html",
+  "headers": {
+   "content-type": "text/html"
+  }
+ },
+ "/.well-known/ucp": {
+  "file": "ucp.json",
+  "headers": {
+   "content-type": "application/json"
+  }
+ },
+ "POST /api/ucp/mcp": {
+  "body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"tools\": [{\"name\": \"search_catalog\", \"description\": \"search catalog\", \"inputSchema\": {\"type\": \"object\"}}, {\"name\": \"get_product\", \"description\": \"get product\", \"inputSchema\": {\"type\": \"object\"}}, {\"name\": \"create_cart\", \"description\": \"create cart\", \"inputSchema\": {\"type\": \"object\"}}, {\"name\": \"create_checkout\", \"description\": \"create checkout\", \"inputSchema\": {\"type\": \"object\"}}, {\"name\": \"complete_checkout\", \"description\": \"complete checkout\", \"inputSchema\": {\"type\": \"object\"}}, {\"name\": \"get_order\", \"description\": \"get order\", \"inputSchema\": {\"type\": \"object\"}}]}}",
+  "headers": {
+   "content-type": "application/json"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+
+User-agent: GPTBot
+Disallow: /

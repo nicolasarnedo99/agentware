@@ -1,0 +1,30 @@
+# Seed leaderboard: fashion and D2C brands, scored read-only from public pages.
+# Nothing is published for any of them. One domain per line.
+nude-project.com
+scuffers.com
+hawkersco.com
+pompeiibrand.com
+tropicfeel.com
+laagam.com
+minimalismbrand.com
+emestudios.com
+coldcultureworldwide.com
+bluebananabrand.com
+allbirds.com
+gymshark.com
+fashionnova.com
+kyliecosmetics.com
+colourpop.com
+bombas.com
+brooklinen.com
+tentree.com
+chubbiesshorts.com
+taylorstitch.com
+aloyoga.com
+skims.com
+mejuri.com
+huel.com
+deathwishcoffee.com
+# Not on Shopify, for contrast
+zara.com
+mango.com

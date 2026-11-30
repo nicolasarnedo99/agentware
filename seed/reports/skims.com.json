@@ -1,0 +1,236 @@
+{
+ "origin": "https://skims.com",
+ "scoredAt": "2026-11-30T11:00:01.370Z",
+ "mock": false,
+ "score": 43,
+ "grade": "D",
+ "groups": {
+  "find": {
+   "points": 9.38,
+   "max": 25
+  },
+  "understand": {
+   "points": 10,
+   "max": 20
+  },
+  "buy": {
+   "points": 23.34,
+   "max": 35
+  },
+  "trust": {
+   "points": 0,
+   "max": 20
+  }
+ },
+ "checks": [
+  {
+   "id": "ai-crawlers",
+   "group": "find",
+   "title": "AI crawlers allowed",
+   "status": "pass",
+   "detail": "all AI crawlers may read the shop",
+   "evidence": [
+    {
+     "url": "https://skims.com/robots.txt",
+     "status": 200,
+     "found": "all of GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended may crawl / and /products/"
+    }
+   ],
+   "points": 6.25,
+   "max": 6.25
+  },
+  {
+   "id": "llms-txt",
+   "group": "find",
+   "title": "llms.txt",
+   "status": "fail",
+   "detail": "no llms.txt",
+   "evidence": [
+    {
+     "url": "https://skims.com/llms.txt",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Publish /llms.txt (llmstxt.org): an H1 with the shop name, a summary, and links to the catalog and key products.",
+   "points": 0,
+   "max": 6.25
+  },
+  {
+   "id": "structured-data",
+   "group": "find",
+   "title": "Product structured data",
+   "status": "fail",
+   "detail": "no product page found to inspect",
+   "evidence": [],
+   "fix": "Expose product URLs via /products.json or the sitemap; Add schema.org Product JSON-LD to product pages with offers.price, offers.priceCurrency and offers.availability.",
+   "points": 0,
+   "max": 6.25
+  },
+  {
+   "id": "sitemap",
+   "group": "find",
+   "title": "Sitemap with products",
+   "status": "partial",
+   "detail": "sitemap has no product entries",
+   "evidence": [
+    {
+     "url": "https://skims.com/sitemap.xml",
+     "status": 200,
+     "found": "sitemap index with 4 entries, 0 product sitemaps"
+    }
+   ],
+   "fix": "Serve /sitemap.xml listing product URLs (or a sitemap index with a products sitemap).",
+   "points": 3.13,
+   "max": 6.25
+  },
+  {
+   "id": "catalog",
+   "group": "understand",
+   "title": "Machine-readable catalog",
+   "status": "fail",
+   "detail": "no machine-readable catalog at /products.json",
+   "evidence": [
+    {
+     "url": "https://skims.com/products.json",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Expose a JSON catalog (Shopify's /products.json, or a feed linked from llms.txt) with prices and stock per variant.",
+   "points": 0,
+   "max": 10
+  },
+  {
+   "id": "readable-pages",
+   "group": "understand",
+   "title": "Pages an agent can read",
+   "status": "pass",
+   "detail": "product page readable on a plain GET",
+   "evidence": [
+    {
+     "url": "https://skims.com/",
+     "status": 200,
+     "found": "1307 KB HTML, 4932 chars of text without JavaScript"
+    }
+   ],
+   "points": 10,
+   "max": 10
+  },
+  {
+   "id": "ucp",
+   "group": "buy",
+   "title": "UCP checkout",
+   "status": "pass",
+   "detail": "UCP profile with checkout: an agent can pay by card",
+   "evidence": [
+    {
+     "url": "https://skims.com/.well-known/ucp",
+     "status": 200,
+     "found": "UCP 2026-08-25, 15 capabilities"
+    }
+   ],
+   "points": 11.67,
+   "max": 11.67
+  },
+  {
+   "id": "mcp",
+   "group": "buy",
+   "title": "MCP server",
+   "status": "pass",
+   "detail": "MCP server answers tools/list with 16 tools",
+   "evidence": [
+    {
+     "url": "https://skims.com/.well-known/ucp",
+     "status": 200,
+     "found": "advertises MCP endpoint https://skimsbody.myshopify.com/api/ucp/mcp"
+    },
+    {
+     "url": "https://skimsbody.myshopify.com/api/ucp/mcp",
+     "status": 200,
+     "found": "16 tools: get_checkout, create_checkout, update_checkout, complete_checkout, cancel_checkout, get_cart, create_cart, update_cart, …"
+    }
+   ],
+   "points": 11.67,
+   "max": 11.67
+  },
+  {
+   "id": "x402",
+   "group": "buy",
+   "title": "x402 payments",
+   "status": "fail",
+   "detail": "no x402 discovery manifest",
+   "evidence": [
+    {
+     "url": "https://skims.com/.well-known/x402",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Publish /.well-known/x402 listing payable routes, and have each answer HTTP 402 with x402 v2 payment requirements (CAIP-2 networks).",
+   "points": 0,
+   "max": 11.67
+  },
+  {
+   "id": "a2a-card",
+   "group": "trust",
+   "title": "A2A agent card",
+   "status": "fail",
+   "detail": "no A2A agent card",
+   "evidence": [
+    {
+     "url": "https://skims.com/.well-known/agent-card.json",
+     "status": 404,
+     "found": "HTTP 404"
+    },
+    {
+     "url": "https://skims.com/.well-known/agent.json",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Publish an A2A 1.0 agent card at /.well-known/agent-card.json (name, description, supportedInterfaces, version, capabilities, input/output modes, skills).",
+   "points": 0,
+   "max": 6.67
+  },
+  {
+   "id": "erc-8004",
+   "group": "trust",
+   "title": "ERC-8004 identity",
+   "status": "fail",
+   "detail": "no ERC-8004 registration file",
+   "evidence": [
+    {
+     "url": "https://skims.com/.well-known/agent-registration.json",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Register the shop's agent in an ERC-8004 Identity Registry and publish /.well-known/agent-registration.json listing its agentRegistry and agentId.",
+   "points": 0,
+   "max": 6.67
+  },
+  {
+   "id": "listings",
+   "group": "trust",
+   "title": "Listed where agents look",
+   "status": "fail",
+   "detail": "not in Circle's Agent Marketplace or Stripe Directory",
+   "evidence": [
+    {
+     "url": "https://api.circle.com/v2/x402/discovery/resources?query=skims.com",
+     "status": 200,
+     "found": "not listed"
+    },
+    {
+     "url": "https://www.stripe.directory/api/directory/search?query=skims",
+     "status": 200,
+     "found": "not listed"
+    }
+   ],
+   "fix": "Apply to Circle's Agent Marketplace (needs an x402 endpoint and an OpenAPI spec) or publish a Stripe profile for Stripe Directory.",
+   "points": 0,
+   "max": 6.67
+  }
+ ]
+}

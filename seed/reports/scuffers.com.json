@@ -1,0 +1,238 @@
+{
+ "origin": "https://scuffers.com",
+ "scoredAt": "2026-11-30T10:59:30.904Z",
+ "mock": false,
+ "score": 68,
+ "grade": "C",
+ "groups": {
+  "find": {
+   "points": 25,
+   "max": 25
+  },
+  "understand": {
+   "points": 20,
+   "max": 20
+  },
+  "buy": {
+   "points": 23.34,
+   "max": 35
+  },
+  "trust": {
+   "points": 0,
+   "max": 20
+  }
+ },
+ "checks": [
+  {
+   "id": "ai-crawlers",
+   "group": "find",
+   "title": "AI crawlers allowed",
+   "status": "pass",
+   "detail": "all AI crawlers may read the shop",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/robots.txt",
+     "status": 200,
+     "found": "all of GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended may crawl / and /products/raw-pop-brown-hoodie"
+    }
+   ],
+   "points": 6.25,
+   "max": 6.25
+  },
+  {
+   "id": "llms-txt",
+   "group": "find",
+   "title": "llms.txt",
+   "status": "pass",
+   "detail": "llms.txt parses and links the catalog",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/llms.txt",
+     "status": 200,
+     "found": "5739 bytes, H1 present, product/catalog links present"
+    }
+   ],
+   "points": 6.25,
+   "max": 6.25
+  },
+  {
+   "id": "structured-data",
+   "group": "find",
+   "title": "Product structured data",
+   "status": "pass",
+   "detail": "Product JSON-LD with a complete offer",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/products/raw-pop-brown-hoodie",
+     "status": 200,
+     "found": "Product JSON-LD found; price, currency and availability present"
+    }
+   ],
+   "points": 6.25,
+   "max": 6.25
+  },
+  {
+   "id": "sitemap",
+   "group": "find",
+   "title": "Sitemap with products",
+   "status": "pass",
+   "detail": "sitemap lists products",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/sitemap.xml",
+     "status": 200,
+     "found": "sitemap index with 15 entries, 4 product sitemaps"
+    }
+   ],
+   "points": 6.25,
+   "max": 6.25
+  },
+  {
+   "id": "catalog",
+   "group": "understand",
+   "title": "Machine-readable catalog",
+   "status": "pass",
+   "detail": "prices and stock readable without rendering",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/products.json",
+     "status": 200,
+     "found": "30 products, 142 variants; price on 142, availability on 142"
+    }
+   ],
+   "points": 10,
+   "max": 10
+  },
+  {
+   "id": "readable-pages",
+   "group": "understand",
+   "title": "Pages an agent can read",
+   "status": "pass",
+   "detail": "product page readable on a plain GET",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/products/raw-pop-brown-hoodie",
+     "status": 200,
+     "found": "1647 KB HTML, 20609 chars of text without JavaScript"
+    }
+   ],
+   "points": 10,
+   "max": 10
+  },
+  {
+   "id": "ucp",
+   "group": "buy",
+   "title": "UCP checkout",
+   "status": "pass",
+   "detail": "UCP profile with checkout: an agent can pay by card",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/.well-known/ucp",
+     "status": 200,
+     "found": "UCP 2026-08-25, 15 capabilities"
+    }
+   ],
+   "points": 11.67,
+   "max": 11.67
+  },
+  {
+   "id": "mcp",
+   "group": "buy",
+   "title": "MCP server",
+   "status": "pass",
+   "detail": "MCP server answers tools/list with 16 tools",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/.well-known/ucp",
+     "status": 200,
+     "found": "advertises MCP endpoint https://scuffers-co.myshopify.com/api/ucp/mcp"
+    },
+    {
+     "url": "https://scuffers-co.myshopify.com/api/ucp/mcp",
+     "status": 200,
+     "found": "16 tools: get_checkout, create_checkout, update_checkout, complete_checkout, cancel_checkout, get_cart, create_cart, update_cart, …"
+    }
+   ],
+   "points": 11.67,
+   "max": 11.67
+  },
+  {
+   "id": "x402",
+   "group": "buy",
+   "title": "x402 payments",
+   "status": "fail",
+   "detail": "no x402 discovery manifest",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/.well-known/x402",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Publish /.well-known/x402 listing payable routes, and have each answer HTTP 402 with x402 v2 payment requirements (CAIP-2 networks).",
+   "points": 0,
+   "max": 11.67
+  },
+  {
+   "id": "a2a-card",
+   "group": "trust",
+   "title": "A2A agent card",
+   "status": "fail",
+   "detail": "no A2A agent card",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/.well-known/agent-card.json",
+     "status": 404,
+     "found": "HTTP 404"
+    },
+    {
+     "url": "https://scuffers.com/.well-known/agent.json",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Publish an A2A 1.0 agent card at /.well-known/agent-card.json (name, description, supportedInterfaces, version, capabilities, input/output modes, skills).",
+   "points": 0,
+   "max": 6.67
+  },
+  {
+   "id": "erc-8004",
+   "group": "trust",
+   "title": "ERC-8004 identity",
+   "status": "fail",
+   "detail": "no ERC-8004 registration file",
+   "evidence": [
+    {
+     "url": "https://scuffers.com/.well-known/agent-registration.json",
+     "status": 404,
+     "found": "HTTP 404"
+    }
+   ],
+   "fix": "Register the shop's agent in an ERC-8004 Identity Registry and publish /.well-known/agent-registration.json listing its agentRegistry and agentId.",
+   "points": 0,
+   "max": 6.67
+  },
+  {
+   "id": "listings",
+   "group": "trust",
+   "title": "Listed where agents look",
+   "status": "fail",
+   "detail": "not in Circle's Agent Marketplace or Stripe Directory",
+   "evidence": [
+    {
+     "url": "https://api.circle.com/v2/x402/discovery/resources?query=scuffers.com",
+     "status": 200,
+     "found": "not listed"
+    },
+    {
+     "url": "https://www.stripe.directory/api/directory/search?query=scuffers",
+     "status": 200,
+     "found": "not listed"
+    }
+   ],
+   "fix": "Apply to Circle's Agent Marketplace (needs an x402 endpoint and an OpenAPI spec) or publish a Stripe profile for Stripe Directory.",
+   "points": 0,
+   "max": 6.67
+  }
+ ]
+}
